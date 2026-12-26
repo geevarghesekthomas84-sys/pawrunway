@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pawrunway",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web", "binding": "ASSETS", "run_worker_first": ["/api/*", "/c/*"] },
+  // To deploy your own copy, run `wrangler d1 create pawrunway` and put its id here.
+  "d1_databases": [{ "binding": "DB", "database_name": "pawrunway", "database_id": "73b7e137-2fdd-4e59-8d36-492c8086484b", "migrations_dir": "migrations" }],
+  "triggers": { "crons": ["17 1 * * *"] }
+}

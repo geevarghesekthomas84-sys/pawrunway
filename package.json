@@ -1,0 +1,13 @@
+{
+  "name": "pawrunway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "db": "wrangler d1 migrations apply pawrunway --local",
+    "dev": "wrangler dev --port 5210 --ip 127.0.0.1 --test-scheduled",
+    "test": "node --test tests/"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

@@ -1,0 +1,12 @@
+# Competition data must never be committed or redistributed (rules, section 4b)
+data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+node_modules/
+.wrangler/
+.dev.vars
+# Drafts stay private until submission
+docs/writeup-draft.md
+docs/video-script.md

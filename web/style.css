@@ -1,0 +1,44 @@
+:root{--ink:#14343b;--soft:#4b666c;--bg:#edf3f3;--card:#fff;--line:#c9d8d9;--sun:#ffc53d;--go:#0b6e63;--bad:#a3341f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",sans-serif;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em}h2{font-size:1.45rem}h3{font-size:1.1rem}
+a{color:var(--go)}p{margin:0 0 1em}
+header,main,footer{max-width:1080px;margin:auto;padding:18px 20px}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font:700 1.35rem "Trebuchet MS",sans-serif;color:var(--ink);text-decoration:none}
+main{min-height:65vh;outline:none}footer{color:var(--soft);font-size:.88rem;padding-bottom:40px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:5}
+.notice{margin:0;background:var(--sun);padding:9px 20px;text-align:center;font-size:.94rem}
+.btn,button{display:inline-block;font:600 1rem "Segoe UI",sans-serif;background:var(--go);color:#fff;border:2px solid var(--go);border-radius:8px;padding:11px 18px;text-decoration:none;cursor:pointer}
+.btn.small{padding:7px 13px;font-size:.95rem}.ghost{background:transparent;color:var(--go)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.hero{background:var(--ink);color:#fff;border-radius:16px;padding:clamp(24px,5vw,52px);margin-bottom:32px}
+.hero p{max-width:58ch;color:#d5e4e5}.strip{height:8px;margin-top:26px;background:repeating-linear-gradient(90deg,var(--sun) 0 44px,transparent 44px 74px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.pet{padding:0;overflow:hidden;color:inherit;text-decoration:none;display:block}.pet:hover{border-color:var(--go)}
+.pet img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pet div.in{padding:16px 18px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+.photo{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:18px}
+.runway{display:grid;grid-template-columns:1fr 1.6fr 2.4fr;gap:5px;margin:14px 0}
+.seg{height:20px;background:#dbe6e7;border-radius:4px;overflow:hidden}.seg i{display:block;height:100%;background:var(--sun)}
+.seg.shut{background:repeating-linear-gradient(135deg,#dbe6e7 0 7px,#edf3f3 7px 14px)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.96rem}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{text-align:right}
+.muted{color:var(--soft);font-size:.92rem}.big{font:700 1.9rem "Trebuchet MS",sans-serif}
+form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.94rem}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:inherit;background:#fff;border:1px solid #87a0a4;border-radius:7px}
+input[type=range],input[type=file]{padding:4px 0;border:0;background:none}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font:700 1.15rem "Trebuchet MS",sans-serif;margin-bottom:10px}
+.err{color:var(--bad);font-weight:600}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+dialog{border:0;border-radius:14px;padding:26px;max-width:440px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2227bb}
+canvas{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.demo{border:2px dashed #87a0a4;background:transparent;margin-top:20px}
+.two+.card{margin-top:24px}
+.card+.card{margin-top:24px}.grid .card+.card,.two .card+.card{margin-top:0}
+#status{margin-top:16px;font-weight:600}
