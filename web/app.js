@@ -213,7 +213,7 @@ const yes = [[1, 'Yes'], [2, 'No'], [3, 'Not sure']];
 
 function create() {
   let photo = null;
-  main.innerHTML = `<h1>Start a campaign</h1><div class="two"><form id="new" class="card">
+  main.innerHTML = `<h1>Start a campaign</h1><form id="new" class="two"><div class="card">
     <fieldset><legend>The pet</legend><div class="row"><label>Name<input name="name" maxlength="40" required></label>${select('Type', 'Animal', [[1, 'Dog'], [2, 'Cat']], 1)}${number('Age', 'Age in months', 12, 255)}</div>
     <div class="row">${select('Gender', 'Sex', [[1, 'Male'], [2, 'Female'], [3, 'Mixed group']], 1)}${select('BreedGroup', 'Breed', [[1, 'Mixed'], [2, 'Domestic cat'], [0, 'Named breed']], 1)}${select('MaturitySize', 'Adult size', [[1, 'Small'], [2, 'Medium'], [3, 'Large'], [4, 'Extra large']], 2)}</div>
     <div class="row">${select('FurLength', 'Fur', [[1, 'Short'], [2, 'Medium'], [3, 'Long']], 1)}${select('ColorCount', 'Coat colours', [[1, 'One'], [2, 'Two'], [3, 'Three']], 1)}${number('Quantity', 'How many pets', 1, 20)}</div></fieldset>
@@ -221,9 +221,9 @@ function create() {
     <fieldset><legend>The listing</legend><label>Photo<input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label><div id="tips" class="muted" aria-live="polite">Avoid photos that show people, addresses or phone numbers.</div>
     <div class="row" style="margin-top:14px">${number('PhotoAmt', 'Photos in the listing', 1, 30)}${number('VideoAmt', 'Videos', 0, 8)}${number('Fee', 'Adoption fee, RM', 0, 3000)}</div>
     <label>Description<textarea name="Description" rows="5" maxlength="2000" required></textarea></label></fieldset>
-    <fieldset><legend>Costs</legend><div class="row">${number('daily', 'Care per pet per day, RM', 6, 500)}${number('medical', 'Vet costs now, RM', 0, 20000)}</div><label>Your name or shelter<input name="rescuer" maxlength="60" required></label></fieldset>
-    <p class="muted">Anyone with the link can see the photo and details you enter here. Only use a photo you have the right to share. The campaign is removed after 150 days, and you can delete it sooner.</p><p id="err" class="err" role="alert"></p><button id="go">Create campaign</button></form>
-    <aside class="card" id="preview" aria-live="polite"></aside></div>`;
+    <fieldset><legend>Costs</legend><div class="row">${number('daily', 'Care per pet per day, RM', 6, 500)}${number('medical', 'Vet costs now, RM', 0, 20000)}</div><label>Your name or shelter<input name="rescuer" maxlength="60" required></label></fieldset></div>
+    <aside class="card" id="preview" aria-live="polite"></aside>
+    <div class="card"><p class="muted">Anyone with the link can see the photo and details you enter here. Only use a photo you have the right to share. The campaign is removed after 150 days, and you can delete it sooner.</p><p id="err" class="err" role="alert"></p><button id="go">Create campaign</button></div></form>`;
   const form = $('#new');
   const read = () => {
     const f = Object.fromEntries(new FormData(form));
