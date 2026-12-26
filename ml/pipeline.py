@@ -7,6 +7,7 @@ Prints aggregate numbers only, never rows, names, descriptions or IDs.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -235,14 +236,20 @@ def synthetic(n=3000):
 
 
 def load(root):
-    root = Path(root)
-    train = next(iter(sorted(root.rglob("train.csv"))), None)
-    if train is None:
-        raise SystemExit(f"train.csv not found under {root}. Join the hackathon and download it first.")
-    labels = next((p for name in ("breed_labels.csv", "BreedLabels.csv", "PetFinder-BreedLabels.csv")
-                   for p in sorted(root.rglob(name))), None)
-    if labels is None:
-        raise SystemExit("Breed label file not found next to train.csv.")
+    """Finds the Adoption Prediction files. Skips the image and metadata folders, which hold most of
+    the 174,000 files, and the Pawpularity train.csv, which has no AdoptionSpeed column."""
+    train = labels = None
+    names = ("breed_labels.csv", "BreedLabels.csv", "PetFinder-BreedLabels.csv")
+    for folder, subfolders, files in os.walk(root):
+        subfolders[:] = sorted(d for d in subfolders if not d.endswith(("images", "metadata", "sentiment")))
+        path = Path(folder)
+        if train is None and "train.csv" in files:
+            if "AdoptionSpeed" in pd.read_csv(path / "train.csv", nrows=0).columns:
+                train = path / "train.csv"
+        if labels is None:
+            labels = next((path / n for n in names if n in files), None)
+    if train is None or labels is None:
+        raise SystemExit(f"Adoption Prediction files not found under {root}. Join the hackathon, then add its data.")
     return pd.read_csv(train), pd.read_csv(labels)
 
 

@@ -21,8 +21,7 @@ PawRunway raises money for rescue pets one care stage at a time. This notebook t
 Data: PetFinder.my Adoption Prediction, credited to PetFinder.my."""),
     ("code", code),
     ("markdown", "## Train, validate and compare with simple baselines\n\n`budget_mae_days` is the average error in budgeted days of care. Real waits are only known as ranges, so range midpoints are used, and the slowest class is capped at 100 days."),
-    ("code", """import os
-root = os.environ.get("PAWRUNWAY_DATA", "/kaggle/input")
+    ("code", """root = os.environ.get("PAWRUNWAY_DATA", "/kaggle/input")
 out = Path(os.environ.get("PAWRUNWAY_OUT", "/kaggle/working"))
 df, breeds = load(root)
 full = run(df, breeds, "PetFinder.my Adoption Prediction",
